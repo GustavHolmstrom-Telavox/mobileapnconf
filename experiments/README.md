@@ -11,17 +11,18 @@ then open Settings, tap **Profile Downloaded** and **Install**.
 
 | ID | Tap to install | What it tries | Expectation |
 |----|----------------|---------------|-------------|
-| E0 | [internet-apn](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/raw/improve-profiles/internet-apn.mobileconfig) | Baseline. Can the MMS and hotspot lines still be typed with a profile installed, and do they stay? | Unknown |
-| E1 | [e1-cellular-two-apns](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/raw/improve-profiles/experiments/e1-cellular-two-apns.mobileconfig) | Current payload, second APN `mms`, guessed `type-mask` / `Type` keys | Same as E0 |
-| E2 | [e2-legacy-single-apn](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/raw/improve-profiles/experiments/e2-legacy-single-apn.mobileconfig) | Deprecated `com.apple.apn.managed` payload, one APN, documented keys only | May be rejected or ignored |
-| E4 | [e4-legacy-typed-apns](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/raw/improve-profiles/experiments/e4-legacy-typed-apns.mobileconfig) | Legacy payload with carrier-bundle style `type-mask`: `internet` for data and hotspot, `mms` for MMS | Long shot for hotspot |
-| E3 | [e3-legacy-typed-apns-mms](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/raw/improve-profiles/experiments/e3-legacy-typed-apns-mms.mobileconfig) | E4 plus an MMSC address | Long shot for MMS |
+| E0 | [internet-apn](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/releases/download/apn-test-1/internet-apn.mobileconfig) | Baseline. Can the MMS and hotspot lines still be typed with a profile installed, and do they stay? | Unknown |
+| E1 | [e1-cellular-two-apns](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/releases/download/apn-test-1/e1-cellular-two-apns.mobileconfig) | Current payload, second APN `mms`, guessed `type-mask` / `Type` keys | Same as E0 |
+| E2 | [e2-legacy-single-apn](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/releases/download/apn-test-1/e2-legacy-single-apn.mobileconfig) | Deprecated `com.apple.apn.managed` payload, one APN, documented keys only | May be rejected or ignored |
+| E4 | [e4-legacy-typed-apns](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/releases/download/apn-test-1/e4-legacy-typed-apns.mobileconfig) | Legacy payload with carrier-bundle style `type-mask`: `internet` for data and hotspot, `mms` for MMS | Long shot for hotspot |
+| E3 | [e3-legacy-typed-apns-mms](https://github.com/GustavHolmstrom-Telavox/mobileapnconf/releases/download/apn-test-1/e3-legacy-typed-apns-mms.mobileconfig) | E4 plus an MMSC address | Long shot for MMS |
 
 Run them in the order shown. Skip E4 and E3 if E2 does not install or has no
 effect, because they use the same payload.
 
-If Safari shows the file as text instead of offering to install it, the link
-needs to be served another way (for example as a release download).
+The links are downloads from the `apn-test-1` pre-release, served as
+configuration profiles. After changing a profile, upload it to a new
+pre-release and update the links.
 
 The worst outcome of a test profile is that mobile data stops working until
 the profile is removed.
