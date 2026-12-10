@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT E4, not for customers. Long shot.
+	Legacy payload (com.apple.apn.managed) with carrier-bundle style
+	type-mask on each APN and nothing else undocumented:
+	  - "internet" with type-mask 49 (1 data + 16 + 32 tethering)
+	  - "mms" with type-mask 4 (MMS)
+	This is E3 without the MMS dictionary. It answers the hotspot question
+	on its own: if Personal Hotspot appears with E4 but not with E2, the
+	type-mask is honoured. MMS is not expected to work here, because no
+	MMSC address is given.
+	Same two layouts as E2 (flat and nested).
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DefaultsDomainName</key>
+			<string>com.apple.managedCarrier</string>
+			<key>DefaultsData</key>
+			<dict>
+				<key>apns</key>
+				<array>
+					<dict>
+						<key>apn</key>
+						<string>internet</string>
+						<key>username</key>
+						<string></string>
+						<key>password</key>
+						<data></data>
+						<key>type-mask</key>
+						<integer>49</integer>
+					</dict>
+					<dict>
+						<key>apn</key>
+						<string>mms</string>
+						<key>username</key>
+						<string></string>
+						<key>password</key>
+						<data></data>
+						<key>type-mask</key>
+						<integer>4</integer>
+					</dict>
+				</array>
+			</dict>
+			<key>PayloadContent</key>
+			<array>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.managedCarrier</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>apns</key>
+						<array>
+							<dict>
+								<key>apn</key>
+								<string>internet</string>
+								<key>username</key>
+								<string></string>
+								<key>password</key>
+								<string></string>
+								<key>type-mask</key>
+								<integer>49</integer>
+							</dict>
+							<dict>
+								<key>apn</key>
+								<string>mms</string>
+								<key>username</key>
+								<string></string>
+								<key>password</key>
+								<string></string>
+								<key>type-mask</key>
+								<integer>4</integer>
+							</dict>
+						</array>
+					</dict>
+				</dict>
+			</array>
+			<key>PayloadType</key>
+			<string>com.apple.apn.managed</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.experiment.e4.apn</string>
+			<key>PayloadUUID</key>
+			<string>AD31A35C-E37B-457D-B386-E99CEBAFC5C4</string>
+			<key>PayloadDisplayName</key>
+			<string>E4: legacy APN payload, typed APNs</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.experiment.e4</string>
+	<key>PayloadUUID</key>
+	<string>649ADB1B-9890-4CDD-BE6B-2BAA1F42A99A</string>
+	<key>PayloadDisplayName</key>
+	<string>APN test E4 (legacy, typed APNs)</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
+	<key>PayloadDescription</key>
+	<string>Experiment E4: legacy APN payload with data/hotspot APN "internet" and MMS APN "mms".</string>
+</dict>
+</plist>

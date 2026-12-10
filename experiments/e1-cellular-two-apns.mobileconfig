@@ -2,11 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <!--
-	EXPERIMENT, not for customers.
-	Apple's cellular payload documents only Name, authentication, proxy and
-	protocol-mask keys per APN. This profile adds a second APN entry for MMS
-	and guessed keys (type-mask, Type) borrowed from carrier-bundle naming,
-	to see whether an iPhone ever uses "mms.media" for MMS.
+	EXPERIMENT E1, not for customers.
+	Current payload (com.apple.cellular) with a second APN entry for MMS and
+	two guessed keys per entry (type-mask, Type) borrowed from carrier-bundle
+	naming. Apple documents neither key for this payload, and only the first
+	APNs entry is reported to be used, so the expected result is "same as the
+	internet-only profile".
+	The MMS APN is "mms". "mms.media" is the MMSC host, and this payload has
+	no key that can carry an MMSC address.
 -->
 <dict>
 	<key>PayloadContent</key>
@@ -24,7 +27,7 @@
 				</dict>
 				<dict>
 					<key>Name</key>
-					<string>mms.media</string>
+					<string>mms</string>
 					<key>type-mask</key>
 					<integer>4</integer>
 					<key>Type</key>
@@ -38,9 +41,9 @@
 			<key>PayloadIdentifier</key>
 			<string>com.example.apn.test.cellular</string>
 			<key>PayloadUUID</key>
-			<string>C15F1AB9-F1DC-406D-92A0-3350F13ED1F2</string>
+			<string>C2748BE2-F60C-4798-9846-0775D6574FC1</string>
 			<key>PayloadDisplayName</key>
-			<string>Mobile data and MMS APN (test)</string>
+			<string>E1: data + MMS APN, guessed type keys</string>
 		</dict>
 	</array>
 	<key>PayloadType</key>
@@ -50,12 +53,12 @@
 	<key>PayloadIdentifier</key>
 	<string>com.example.apn.test</string>
 	<key>PayloadUUID</key>
-	<string>9B9AC32F-E2DF-414C-B504-65560455AC76</string>
+	<string>7242F9C9-DAE7-47D0-89B8-DC3470FECAFE</string>
 	<key>PayloadDisplayName</key>
-	<string>APN test (internet + MMS)</string>
+	<string>APN test E1 (cellular, two APNs)</string>
 	<key>PayloadOrganization</key>
 	<string>Telavox AB</string>
 	<key>PayloadDescription</key>
-	<string>Experiment: data APN "internet" plus an MMS APN entry "mms.media".</string>
+	<string>Experiment E1: data APN "internet" plus an MMS APN entry "mms" with guessed type keys.</string>
 </dict>
 </plist>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT E2, not for customers.
+	Legacy payload (com.apple.apn.managed), deprecated since iOS 7, with one
+	APN and documented keys only. Question: does iOS still accept this
+	payload at all, and if it does, is its single APN also used for
+	Personal Hotspot?
+	The settings are given in two layouts inside the same payload, because
+	it is not verified which one a current iPhone reads: flat (as in Apple's
+	current reference) and nested in an inner PayloadContent (as older
+	profile tools wrote it).
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DefaultsDomainName</key>
+			<string>com.apple.managedCarrier</string>
+			<key>DefaultsData</key>
+			<dict>
+				<key>apns</key>
+				<array>
+					<dict>
+						<key>apn</key>
+						<string>internet</string>
+						<key>username</key>
+						<string></string>
+						<key>password</key>
+						<data></data>
+					</dict>
+				</array>
+			</dict>
+			<key>PayloadContent</key>
+			<array>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.managedCarrier</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>apns</key>
+						<array>
+							<dict>
+								<key>apn</key>
+								<string>internet</string>
+								<key>username</key>
+								<string></string>
+								<key>password</key>
+								<string></string>
+							</dict>
+						</array>
+					</dict>
+				</dict>
+			</array>
+			<key>PayloadType</key>
+			<string>com.apple.apn.managed</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.experiment.e2.apn</string>
+			<key>PayloadUUID</key>
+			<string>1630F355-0013-4F93-9B2A-AD54A044C3CA</string>
+			<key>PayloadDisplayName</key>
+			<string>E2: legacy APN payload, internet only</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.experiment.e2</string>
+	<key>PayloadUUID</key>
+	<string>F7070260-F2D2-4E8B-93D9-989AC92409C2</string>
+	<key>PayloadDisplayName</key>
+	<string>APN test E2 (legacy, one APN)</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
+	<key>PayloadDescription</key>
+	<string>Experiment E2: legacy APN payload with the single APN "internet".</string>
+</dict>
+</plist>

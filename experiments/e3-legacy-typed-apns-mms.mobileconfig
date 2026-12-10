@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT E3, not for customers. Long shot.
+	Legacy payload (com.apple.apn.managed) writing carrier-bundle style
+	settings into the com.apple.managedCarrier domain:
+	  - "internet" with type-mask 49 (1 data + 16 + 32 tethering)
+	  - "mms" with type-mask 4 (MMS)
+	  - an MMS dictionary with the MMSC address
+	type-mask and the MMS dictionary are carrier.plist names and are NOT
+	documented for any profile payload. Only run this after E2 shows that
+	the legacy payload is accepted. E4 is the same profile without the MMS
+	dictionary, so the two together show which part is honoured.
+	Same two layouts as E2 (flat and nested).
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DefaultsDomainName</key>
+			<string>com.apple.managedCarrier</string>
+			<key>DefaultsData</key>
+			<dict>
+				<key>apns</key>
+				<array>
+					<dict>
+						<key>apn</key>
+						<string>internet</string>
+						<key>username</key>
+						<string></string>
+						<key>password</key>
+						<data></data>
+						<key>type-mask</key>
+						<integer>49</integer>
+					</dict>
+					<dict>
+						<key>apn</key>
+						<string>mms</string>
+						<key>username</key>
+						<string></string>
+						<key>password</key>
+						<data></data>
+						<key>type-mask</key>
+						<integer>4</integer>
+					</dict>
+				</array>
+				<key>MMS</key>
+				<dict>
+					<key>MMSC</key>
+					<string>http://mms.media</string>
+				</dict>
+			</dict>
+			<key>PayloadContent</key>
+			<array>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.managedCarrier</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>apns</key>
+						<array>
+							<dict>
+								<key>apn</key>
+								<string>internet</string>
+								<key>username</key>
+								<string></string>
+								<key>password</key>
+								<string></string>
+								<key>type-mask</key>
+								<integer>49</integer>
+							</dict>
+							<dict>
+								<key>apn</key>
+								<string>mms</string>
+								<key>username</key>
+								<string></string>
+								<key>password</key>
+								<string></string>
+								<key>type-mask</key>
+								<integer>4</integer>
+							</dict>
+						</array>
+						<key>MMS</key>
+						<dict>
+							<key>MMSC</key>
+							<string>http://mms.media</string>
+						</dict>
+					</dict>
+				</dict>
+			</array>
+			<key>PayloadType</key>
+			<string>com.apple.apn.managed</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.experiment.e3.apn</string>
+			<key>PayloadUUID</key>
+			<string>BAA1B6DD-9FC8-4A5F-B646-28E849340696</string>
+			<key>PayloadDisplayName</key>
+			<string>E3: legacy APN payload, typed APNs + MMSC</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.experiment.e3</string>
+	<key>PayloadUUID</key>
+	<string>645CD968-895A-47DB-B055-9603CD29DBD6</string>
+	<key>PayloadDisplayName</key>
+	<string>APN test E3 (legacy, typed APNs + MMSC)</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
+	<key>PayloadDescription</key>
+	<string>Experiment E3: legacy APN payload with data/hotspot APN "internet", MMS APN "mms" and an MMSC address.</string>
+</dict>
+</plist>
