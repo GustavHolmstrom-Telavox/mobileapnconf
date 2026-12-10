@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>APNs</key>
+			<array>
+				<dict>
+					<key>Name</key>
+					<string>internet</string>
+				</dict>
+			</array>
+			<key>PayloadType</key>
+			<string>com.apple.cellular</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.internet.cellular</string>
+			<key>PayloadUUID</key>
+			<string>54920C4E-1BB0-47B7-97A9-F51375898909</string>
+			<key>PayloadDisplayName</key>
+			<string>Mobile data APN</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.internet</string>
+	<key>PayloadUUID</key>
+	<string>E05820F0-53B4-467A-9413-70D41765B135</string>
+	<key>PayloadDisplayName</key>
+	<string>Internet APN</string>
+	<key>PayloadDescription</key>
+	<string>Sets the mobile data APN to "internet".</string>
+</dict>
+</plist>
