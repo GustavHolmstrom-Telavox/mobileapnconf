@@ -34,6 +34,8 @@
 	<string>E05820F0-53B4-467A-9413-70D41765B135</string>
 	<key>PayloadDisplayName</key>
 	<string>Internet APN</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
 	<key>PayloadDescription</key>
 	<string>Sets the mobile data APN to "internet".</string>
 </dict>
