@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT, not for customers.
+	Apple's cellular payload documents only Name, authentication, proxy and
+	protocol-mask keys per APN. This profile adds a second APN entry for MMS
+	and guessed keys (type-mask, Type) borrowed from carrier-bundle naming,
+	to see whether an iPhone ever uses "mms.media" for MMS.
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>APNs</key>
+			<array>
+				<dict>
+					<key>Name</key>
+					<string>internet</string>
+					<key>type-mask</key>
+					<integer>49</integer>
+					<key>Type</key>
+					<string>default,dun</string>
+				</dict>
+				<dict>
+					<key>Name</key>
+					<string>mms.media</string>
+					<key>type-mask</key>
+					<integer>4</integer>
+					<key>Type</key>
+					<string>mms</string>
+				</dict>
+			</array>
+			<key>PayloadType</key>
+			<string>com.apple.cellular</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.test.cellular</string>
+			<key>PayloadUUID</key>
+			<string>C15F1AB9-F1DC-406D-92A0-3350F13ED1F2</string>
+			<key>PayloadDisplayName</key>
+			<string>Mobile data and MMS APN (test)</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.test</string>
+	<key>PayloadUUID</key>
+	<string>9B9AC32F-E2DF-414C-B504-65560455AC76</string>
+	<key>PayloadDisplayName</key>
+	<string>APN test (internet + MMS)</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
+	<key>PayloadDescription</key>
+	<string>Experiment: data APN "internet" plus an MMS APN entry "mms.media".</string>
+</dict>
+</plist>
